@@ -27,7 +27,7 @@ BIN上传（必填）：网站的烧录起始地址尚未核实。
 
 5 仓库与附件
 
-GitHub/Gitee仓库：用户已表示网页登录，待读取或收到实际仓库URL后填写；尚未完成上传。
+GitHub/Gitee仓库：https://github.com/qianqiuwobujian/qianqiuwobujian.github.io/tree/main/firmware/esp32-c3-nwatch-cn
 项目附件：最终发布包.zip。
 不得上传设备原始Flash备份.bin或含个人配对信息的设备转储。
 

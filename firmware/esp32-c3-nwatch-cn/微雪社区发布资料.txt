@@ -40,7 +40,7 @@ USB CDC On Boot Enabled；CPU 160MHz；DIO；Flash 40MHz；Flash 4MB。
 使用工程自带 partitions.csv。Wire、Preferences 和原生 NimBLE 随板包提供。
 
 仓库与附件
-GitHub 仓库：待确认用户目标仓库后填写，尚未上传。
+GitHub 仓库：https://github.com/qianqiuwobujian/qianqiuwobujian.github.io/tree/main/firmware/esp32-c3-nwatch-cn
 推荐附件：最终发布包.zip、发布候选完整编译日志.log、验收与修改记录.txt。
 不要上传设备原始Flash备份.bin：它是个人设备恢复备份，可能含配对和配置。
 
