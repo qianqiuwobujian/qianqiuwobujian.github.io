@@ -78,7 +78,7 @@ $('go').onclick=async()=>{
   $('bar').hidden=true;
   show(!selected&&e.name==='NotFoundError'?'已取消，没有写入。':e instanceof Stop?e.message:
    /MD5/i.test(e.message)?'写入后校验失败，请重新烧录。':
-   isKey?'未完成。关闭串口监视器，重新复位后选择新出现的端口。':'未完成。请检查数据线、端口和下载模式后重试。','error');
+   isKey?'未完成。请重新复位键盘板，选择新出现的端口。如果有其他软件或网页连着这块板子，先关掉它们。':'未完成。请检查数据线、端口和下载模式后重试。','error');
  }finally{busy=false;$('accept').checked=false;sync()}
 };
 window.addEventListener('beforeunload',e=>{if(busy){e.preventDefault();e.returnValue=''}});
