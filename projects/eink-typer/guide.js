@@ -26,7 +26,7 @@ document.querySelectorAll('[data-png]').forEach(b=>b.onclick=async()=>{
   const blob=await new Promise(ok=>c.toBlob(ok,'image/png'));
   if(!blob)throw Error();
   const u=URL.createObjectURL(blob),a=document.createElement('a');
-  a.href=u;a.download='墨水屏打字机-'+({wiring:'信号接线图',power:'供电与照明',case:'打印件对照'})[b.dataset.png]+'.png';
+  a.href=u;a.download='墨水屏打字机-'+({overview:'接线总览','wire-key':'键盘局部图','wire-card':'读卡器局部图','wire-light':'灯光局部图','wire-bat':'外接充电板局部图',wiring:'信号接线图',power:'供电与照明',case:'打印件对照'})[b.dataset.png]+'.png';
   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),20000);
  }catch{alert('图片保存失败，请点击查看原图后另存。')}finally{b.textContent=title;b.disabled=false}
 });
@@ -36,14 +36,14 @@ document.querySelectorAll('[data-png]').forEach(b=>b.onclick=async()=>{
  btn.onclick=async()=>{
  const node=document.createElement('div');
  for(const sel of ['.lead h1','.lead p','.lead figure','.alert','.body'])node.append(document.querySelector(sel).cloneNode(true));
- node.querySelectorAll('[hidden],.progress,.zoomHint,figcaption button,figcaption a[download]').forEach(e=>e.remove());
+ node.querySelectorAll('[hidden],.progress,.cp,.zoomHint,figcaption button,figcaption a[download]').forEach(e=>e.remove());
  node.querySelectorAll('tr').forEach(r=>{if(r.children.length===5)r.firstElementChild.remove()});
  node.querySelectorAll('table').forEach(t=>{t.style.cssText='border-collapse:collapse;width:100%'});
  node.querySelectorAll('td,th').forEach(t=>t.style.cssText='border:1px solid #ccd9d0;text-align:left;padding:6px;'+(t.tagName==='TH'?'background:#e4efe9;':''));
  node.querySelectorAll('h2,h3').forEach(h=>h.style.color='#146759');
  node.querySelectorAll('button.diagram').forEach(e=>e.replaceWith(...e.childNodes));
  node.querySelectorAll('details').forEach(e=>{let s=e.querySelector('summary'),h=document.createElement('h3');h.textContent=s.textContent;s.replaceWith(h);e.replaceWith(...e.childNodes)});
- node.querySelectorAll('.resource a,.portals a').forEach(a=>{a.style.display='block';a.querySelectorAll('small,span').forEach(s=>s.remove());a.after(document.createElement('br'))});
+ node.querySelectorAll('.resource a,.quick a,.portals a').forEach(a=>{a.style.display='block';a.querySelectorAll('small,span').forEach(s=>s.before(document.createElement('br')));a.after(document.createElement('br'))});
  node.querySelectorAll('a').forEach(a=>a.setAttribute('href',a.href));
  node.querySelectorAll('img').forEach(i=>{i.src=i.src;i.width=610;i.style.cssText='max-width:100%;height:auto;display:block'});
  const box=document.createElement('div');box.style.cssText='position:fixed;left:-4000px;top:0;width:660px;';document.body.append(box);box.append(node);
@@ -56,4 +56,13 @@ document.querySelectorAll('[data-png]').forEach(b=>b.onclick=async()=>{
   try{if(!document.execCommand('copy'))throw Error();toast('已复制图文')}catch{alert('浏览器未授权复制，请选中正文复制，或用打印功能保存 PDF。')}finally{sel.removeAllRanges()}
  }finally{box.remove()}
  };
+})();
+(()=>{
+ function jump(){
+   const el=document.getElementById(location.hash.slice(1));if(!el)return;
+   if(el.tagName==='DETAILS'){el.open=true;requestAnimationFrame(()=>el.scrollIntoView({block:'start'}))}
+ }
+ window.addEventListener('hashchange',jump);
+ window.addEventListener('load',jump);
+ document.querySelectorAll('a[href^="#"]').forEach(el=>el.addEventListener('click',()=>{if(el.hash===location.hash&&el.hash)jump()}));
 })();
