@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>显示板在线烧录 · 墨水屏打字机 · 千秋我不见</title><link rel="icon" href="/avatar.jpg"><link rel="stylesheet" href="../ink.css">
+<script defer src="../display.js"></script><script defer src="../flash.js"></script></head>
+<body data-board="display"><header><a href="/"><img src="/avatar.jpg" alt="" width="33" height="33">千秋我不见</a>
+<nav aria-label="选择开发板"><a href="../keyboard/" >键盘板</a><a href="../display/" aria-current="page">显示板</a></nav></header>
+<main><section class="hero"><div><p class="kicker">墨水屏打字机　/　中文版 0.2</p><h1>显示板在线烧录</h1><p>EE05 · ESP32-S3 · 16 MB 闪存</p></div><svg aria-hidden="true" viewBox="0 0 396 164" xmlns="http://www.w3.org/2000/svg" text-anchor="middle" font-family="sans-serif"><rect x="14" y="10" width="368" height="149" rx="18" fill="#132c26" opacity=".14"/><rect x="14" y="4" width="368" height="149" rx="18" fill="#273949"/><rect x="40" y="21" width="316" height="115" rx="5" fill="#f0f1e8"/><rect x="53" y="12" width="290" height="3" rx="1.5" fill="#ffd99b"/><g fill="#27332e" text-anchor="start"><text x="58" y="46" font-size="12">我的文稿　 /　01</text><path d="M58 56H338 M317 35h19v9h-19z" stroke="#384740" fill="none"/><path d="M319 39h12" stroke="#384740" stroke-width="5"/><text x="58" y="90" font-size="22" font-weight="600">你好，世界</text><path d="M174 69v26" stroke="#26372f" stroke-width="2"/><text x="58" y="121" font-size="12">拼音　　shijie　　  1 世界　 2 时节</text></g></svg></section>
+<div id="compat" hidden>当前浏览器不支持串口。请复制本页网址，用电脑上的新版 Chrome 或 Edge 打开。</div>
+<div class="grid"><section class="box"><h2>操作步骤</h2><ol><li><strong>只接显示板</strong><p>用 USB 数据线连接 EE05 的主控 USB 口。电池充电口不能烧录。</p></li><li><strong>核对型号并选择串口</strong><p>关闭 Arduino 串口监视器。勾选确认后点击烧录，在弹窗中选择显示板的端口。</p></li><li><strong>等待写入和校验</strong><p>期间不要拔线或关闭网页。提示校验通过后等待重启，必要时按一下复位键。</p></li></ol>
+<details><summary>找不到串口怎么办？</summary><p>请用电脑上的 Chrome 或 Edge 打开网页，换一根能传数据的 USB 线，并关闭其他占用串口的程序。</p><p>若有 BOOT 和 RESET 键，按住 BOOT，轻按一下 RESET 再松开 BOOT，然后重新选择串口。</p></details></section>
+<section class="box"><div class="line"><h2>写入显示板</h2><span class="tag">实机待测</span></div>
+<p class="muted">请使用电脑 Chrome 或 Edge。每次只接一块板。</p>
+<div class="state" id="panel"><div id="status" role="status">正在准备固件…</div><progress id="bar" aria-label="烧录进度" hidden max="100" value="0"></progress></div>
+<noscript>需要启用浏览器的 JavaScript 才能烧录。</noscript>
+<div id="fallback" hidden><label for="file">选择本机的 ee05-cn-full.bin</label><input type="file" id="file" accept=".bin"></div>
+<button id="retry" hidden>重新加载</button>
+<p class="warning">会覆盖显示板原有程序和板载设置。请先备份文稿与设置，取下存储卡。</p>
+<label><input id="accept" type="checkbox" autocomplete="off" disabled>我确认连接的是 16 MB 的 EE05 显示板，同意覆盖写入。</label>
+<button type="button" id="go" disabled>选择串口并烧录</button>
+<details><summary>固件信息与校验值</summary><p>ee05-cn-full.bin · 5,541,776 字节，完整镜像从 0x0 写入</p><p>SHA-256<br><code>438b3dbe7af7be87633f9450b2fb90305ed63d4485fa0c0fa00e051b8e59776a</code></p><p>本版已做离线检查，还未在实物上验证。浏览器在本机操作串口，无需上传你的文稿。烧录工具由乐鑫 esptool-js 0.8.2 提供。</p></details>
+</section></div></main>
+<footer><span>装好两块板后，输入 nihao，按空格选字，按 Ctrl ＋ 空格换行。</span><a href="../keyboard/">前往键盘板烧录页 →</a></footer>
+</body></html>
